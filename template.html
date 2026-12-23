@@ -1234,7 +1234,7 @@ function renderLeader(G){
     .sort(function(a,b){ return b.score - a.score || b.names.length - a.names.length || (a.text < b.text ? -1 : 1); });
   var max = list.length ? list[0].score : 1;
   document.getElementById("a-lead-note").textContent = list.length
-    ? "Ranked by how many sources back each point and how much evidence sits behind it. "+G.relevant+" of "+G.total+" posts and stories in this period were about the algorithm, and the rest are set aside. Open a row for the evidence."
+    ? "Ranked by how many sources back each point and how much evidence sits behind it. Open a row for the evidence."
     : "";
   var el = document.getElementById("a-leader");
   if(!list.length){
