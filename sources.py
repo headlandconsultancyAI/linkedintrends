@@ -9,12 +9,15 @@ posts. None of these use Apify, so they add nothing to the bill.
   GUIDES  long-standing guides, re-read at each weekly refresh.
 
 Run  python build_dashboard.py --check-sources  to see whether each one is
-reachable. A source that fails is skipped and logged; it never stops a build.
+reachable. A one-off failure is retried twice. A source that still fails is
+skipped and logged; it never stops a build.
 """
 import html
+import http.client
 import json
 import pathlib
 import re
+import time
 import unicodedata
 import urllib.error
 import urllib.request
@@ -31,9 +34,9 @@ FEEDS = [
         "name": "Social Media Today",
         "kind": "publication",
         "feed": "https://www.socialmediatoday.com/feeds/news/",
-        # The feed covers about two days. The topic page goes back about two
-        # months, so it fills gaps after a missed run.
-        "topic_page": "https://www.socialmediatoday.com/topic/linkedin/",
+        # The feed covers about two days, so stories are missed only if builds
+        # stop for longer than that. The site's LinkedIn topic page goes back
+        # further but refuses GitHub's servers (403), so it isn't requested.
         "must_mention": r"\blinkedin\b",
     },
     {
@@ -97,6 +100,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/130 Safari/537.36")
 TIMEOUT = 30
 MAX_BYTES = 8 << 20
+RETRY_WAITS = (5, 15)      # seconds before the second and third attempts
 
 
 # --------------------------------------------------------------------------
@@ -114,6 +118,24 @@ def fetch(url):
     if len(data) > MAX_BYTES:
         raise ValueError("page is over %s MB" % (MAX_BYTES >> 20))
     return data, charset
+
+
+def fetch_and_parse(url, parse):
+    """fetch(url), then parse(data, charset), retrying failures that may pass.
+
+    Dropped connections, failed address lookups, busy servers and garbled
+    replies are retried. A refusal or missing page (403, 404) is taken as final.
+    """
+    for wait in RETRY_WAITS + (None,):
+        try:
+            return parse(*fetch(url))
+        except urllib.error.HTTPError as e:
+            if wait is None or not (e.code == 429 or e.code >= 500):
+                raise
+        except (OSError, http.client.HTTPException, NotAFeed):   # OSError covers URLError and timeouts
+            if wait is None:
+                raise
+        time.sleep(wait)
 
 
 BLOCK = {"p", "div", "li", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6", "br", "tr", "td", "th",
@@ -160,9 +182,20 @@ def to_text(markup):
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
 
 
+class NotAFeed(ValueError):
+    """The site answered, but with something other than its feed."""
+
+
 def parse_feed(data):
     items = []
-    for it in ET.fromstring(data).iter("item"):
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError as e:
+        # Usually a web page sent in the feed's place. Its title says which.
+        m = re.search(rb"<title[^>]*>\s*([^<]{1,80})", data[:200000], re.I)
+        raise NotAFeed("the reply wasn't a valid feed (%s)" % (
+            'page titled "%s"' % " ".join(m.group(1).decode("utf-8", "replace").split()) if m else e))
+    for it in root.iter("item"):
         def get(tag):
             el = it.find(tag)
             return (el.text or "").strip() if el is not None else ""
@@ -262,8 +295,8 @@ def collect_feeds(archive_path, today, topic_pages=False, max_age_days=None):
             jobs.append(("topic page", src["topic_page"]))
         for label, url in jobs:
             try:
-                data, charset = fetch(url)
-                got = parse_feed(data) if label == "feed" else parse_topic_page(data.decode(charset, "replace"))
+                got = fetch_and_parse(url, lambda data, charset: parse_feed(data) if label == "feed"
+                                      else parse_topic_page(data.decode(charset, "replace")))
                 for x in got:
                     found.setdefault(x["url"], x)
                 notes.append("%s: %s stories" % (label, len(got)))
@@ -312,8 +345,7 @@ def check_guides(previous, today):
     for g in GUIDES:
         old = previous.get(g["name"])
         try:
-            data, charset = fetch(g["url"])
-            markup = data.decode(charset, "replace")
+            markup = fetch_and_parse(g["url"], lambda data, charset: data.decode(charset, "replace"))
             text = to_text(markup)
             keep = [f for f in g["findings"] if re.search(f["check"], text, re.I)]
             gone = [f for f in g["findings"] if f not in keep]
