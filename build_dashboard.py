@@ -12,6 +12,10 @@ Or rebuild from an export you already have on disk:
 
     python build_dashboard.py --file dataset_linkedin-posts-scraper-pro.json
 
+For the "Algorithm watch" tab, add a second source with --algo-task (or
+--algo-dataset / --algo-file) and its own --algo-history file. Leave it out and
+the dashboard builds with just the one tab, as before.
+
 Add --history data/history.json to merge each pull into an accumulating archive
 before building, and --media data/media to keep a thumbnail of each post's
 image, video still or carousel cover (LinkedIn's own links expire in 1-3 weeks). The scraper caps posts per profile, so a single run gives very
@@ -29,9 +33,11 @@ import os
 import pathlib
 import shutil
 import sys
-from datetime import date
+from datetime import date, timedelta
 
+import algo
 import media
+import sources
 from prepare import post_key, prepare
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -178,21 +184,33 @@ def merge_history(raw, path, max_age_days=None):
     if p.exists() and p.is_dir():
         sys.exit("--history points at a folder, not a file: %s" % p)
     p.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
-    print("history: %s held (%s new, %s refreshed, was %s)" % (len(records), added, updated, before))
+    print("history (%s): %s held (%s new, %s refreshed, was %s)" % (p.name, len(records), added, updated, before))
     return records
 
 
-def build(raw, client, title, out_dir, media_dir=None):
+def build(raw, client, title, out_dir, media_dir=None, algo_src=None):
+    # The Algorithm watch tab shows no pictures, so only the main posts need them.
     thumbs = media.update(raw, media_dir, post_key) if media_dir else {}
     data = prepare(raw, thumbs)
     if not data["posts"]:
         sys.exit("No usable posts in that dataset. Check the export has content and _metadata.source_url.")
 
+    algo_data = None
+    if algo_src and algo_src["raw"]:
+        algo_data = algo.analyse(algo_src["raw"], algo_src["items"], algo_src["guides"], algo_src["asof"])
+        algo_data["next"] = algo_src["next"]
+        if not algo_data["posts"]:
+            print("algorithm tab: no usable posts in that dataset, so the tab is left out")
+            algo_data = None
+
     template = (HERE / "template.html").read_text(encoding="utf-8")
     blob = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
 
+    algo_blob = (json.dumps(algo_data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+                 if algo_data else "null")
     html = (
-        template.replace("__DATA__", blob)
+        template.replace("__ALGO__", algo_blob)
+        .replace("__DATA__", blob)
         .replace("__CLIENT__", client)
         .replace("__TITLE__", title)
         .replace("__W_COMMENTS__", str(data["weights"]["comments"]))
@@ -220,8 +238,85 @@ def build(raw, client, title, out_dir, media_dir=None):
     (out_dir / "index.html").write_text(html, encoding="utf-8")
 
     print("%s posts, %s tracked voices" % (len(data["posts"]), len(data["authors"])))
+    if algo_data:
+        rel = sum(1 for p in algo_data["posts"] if p["relevant"])
+        print("algorithm tab: %s posts and stories from %s sources plus %s guides, %s about the algorithm"
+              % (len(algo_data["posts"]), len(algo_data["experts"]), len(algo_data["guides"]), rel))
     print("written: %s (%.0f KB)" % (out, out.stat().st_size / 1024))
     return out
+
+
+def read_json(path, default):
+    p = pathlib.Path(path)
+    return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else default
+
+
+def algo_sources(a, today=None):
+    """Everything the Algorithm watch tab is built from, or None for no tab.
+
+    The tab refreshes once a week, on the first build of the week (Monday, or
+    the next build if Monday's fails). Between refreshes nothing on it moves:
+    Apify isn't asked for anything, and newly collected stories wait. Deleting
+    data/algo-state.json forces a refresh on the next build.
+    """
+    today = today or date.today()
+    day = today.isoformat()
+    monday = today - timedelta(days=today.weekday())
+    due_next = (monday + timedelta(days=7)).isoformat()
+
+    given = [x for x in (a.algo_file, a.algo_task, a.algo_dataset) if x is not None]
+    if not given and not a.algo_history:
+        return None
+
+    folder = pathlib.Path(a.algo_history).parent if a.algo_history else None
+    state_path = folder / "algo-state.json" if folder else None
+    state = read_json(state_path, {}) if folder else {}
+    due = bool(a.algo_refresh_now or a.algo_file or not state.get("refreshed")
+               or state["refreshed"] < monday.isoformat())
+
+    # Feeds are read on every build: some only hold two days of stories.
+    items = sources.collect_feeds(folder / "algo-feeds.json", day, topic_pages=due,
+                                  max_age_days=a.max_age_days) if folder else []
+    held = read_json(a.algo_history, []) if a.algo_history else []
+
+    if not due:
+        print("algorithm tab: refreshed %s, next due %s, so Apify not called" % (state["refreshed"], due_next))
+        return {"raw": held, "items": items, "guides": state.get("guides"),
+                "asof": state["refreshed"], "next": due_next}
+
+    pulled = None
+    try:
+        if a.algo_file:
+            pulled = read_json(a.algo_file, None)
+        elif a.algo_task and a.algo_task.strip():
+            pulled = from_task(a.algo_task.strip())
+        elif a.algo_dataset and a.algo_dataset.strip():
+            pulled = from_dataset(a.algo_dataset.strip())
+        elif given:
+            print("algorithm tab: no task id given (is APIFY_TASK_ID_ALGO set?)")
+    except (SystemExit, Exception) as e:      # never take the main tab down with it
+        print("algorithm tab: could not read its Apify task. %s" % str(e).strip())
+    if isinstance(pulled, dict):
+        pulled = pulled.get("items", [])
+
+    if not pulled:
+        if held and state.get("refreshed"):
+            print("algorithm tab: keeping the version from %s, will try again next build" % state["refreshed"])
+            return {"raw": held, "items": items, "guides": state.get("guides"),
+                    "asof": state["refreshed"], "next": day}
+        print("algorithm tab: nothing to show yet, so building without it")
+        return None
+
+    print("algorithm tab: weekly refresh, pulled %s records" % len(pulled))
+    newest = max(((r.get("_metadata") or {}).get("extracted_at") or "")[:10] for r in pulled)
+    if newest and newest < (today - timedelta(days=7)).isoformat():
+        print("algorithm tab: WARNING, the last Apify run was %s. Check the task's schedule is still on." % newest)
+    raw = merge_history(pulled, a.algo_history, a.max_age_days) if a.algo_history else pulled
+    guides = sources.check_guides(state.get("guides"), day) if folder else {}
+    if state_path:
+        state_path.write_text(json.dumps({"refreshed": day, "guides": guides}, ensure_ascii=False, indent=1),
+                              encoding="utf-8")
+    return {"raw": raw, "items": items, "guides": guides, "asof": day, "next": due_next}
 
 
 def main():
@@ -233,10 +328,18 @@ def main():
     src.add_argument("--file", help="local Apify export (JSON array)")
     src.add_argument("--list-tasks", action="store_true",
                      help="print the task and dataset ids on this account, then exit")
+    src.add_argument("--check-sources", action="store_true",
+                     help="test that the news feeds and guides can be read, then exit")
     ap.add_argument("--actor-input", help="JSON file of actor input, used with --run-actor")
     ap.add_argument("--history", help="JSON archive to merge this pull into, then build from")
     ap.add_argument("--max-age-days", type=int, help="drop archived posts older than this")
     ap.add_argument("--media", help="folder to keep post thumbnails in, e.g. data/media (needs ffmpeg)")
+    ap.add_argument("--algo-task", help="Apify task id for the Algorithm watch tab")
+    ap.add_argument("--algo-dataset", help="Apify dataset id for the Algorithm watch tab")
+    ap.add_argument("--algo-file", help="local export for the Algorithm watch tab")
+    ap.add_argument("--algo-history", help="JSON archive for the Algorithm watch tab, e.g. data/algo-history.json")
+    ap.add_argument("--algo-refresh-now", action="store_true",
+                    help="refresh the Algorithm watch tab today instead of waiting for Monday")
     ap.add_argument("--client", default="Client", help="name shown above the title")
     ap.add_argument("--title", default="LinkedIn signal board", help="dashboard title")
     ap.add_argument("--out", default="out", help="output directory")
@@ -244,6 +347,12 @@ def main():
 
     if a.list_tasks:
         list_tasks()
+        return
+    if a.check_sources:
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            sources.collect_feeds(pathlib.Path(tmp) / "feeds.json", date.today().isoformat(), topic_pages=True)
+        sources.check_guides({}, date.today().isoformat())
         return
 
     for name, value in (("--task", a.task), ("--dataset", a.dataset), ("--run-actor", a.run_actor)):
@@ -268,7 +377,7 @@ def main():
     if a.history:
         raw = merge_history(raw, a.history, a.max_age_days)
 
-    build(raw, a.client, a.title, a.out, a.media)
+    build(raw, a.client, a.title, a.out, a.media, algo_sources(a))
 
 
 if __name__ == "__main__":

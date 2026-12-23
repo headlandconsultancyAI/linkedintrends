@@ -203,6 +203,131 @@ details.method li{margin-bottom:5px}
   .dot{animation:in .32s ease-out both}
 }
 @keyframes in{from{opacity:0; transform:scale(.4)} to{opacity:1; transform:scale(1)}}
+
+/* ================= tabs ================= */
+.tabs{display:flex; gap:0; border-bottom:1px solid var(--rule); margin:-14px 0 30px}
+.tabs[hidden]{display:none}
+.tab{
+  font-family:var(--mono); font-size:13px; font-weight:500; color:var(--dim); background:none;
+  border:0; border-bottom:2px solid transparent; padding:10px 18px 11px; margin-bottom:-1px; cursor:pointer;
+}
+.tab:first-child{padding-left:0}
+.tab[aria-selected="true"]{color:var(--paper); border-bottom-color:var(--cyan)}
+.tab:hover{color:var(--paper)}
+.tab:focus-visible{outline:2px solid var(--mint); outline-offset:-2px}
+
+/* ================= algorithm tab ================= */
+.headlines{list-style:none; margin:0 0 40px; padding:0; border-top:1px solid var(--rule)}
+.headlines li{
+  display:grid; grid-template-columns:170px 1fr; gap:4px 20px; padding:12px 0;
+  border-bottom:1px solid var(--rule-soft); align-items:baseline;
+}
+.headlines .h-k{font-family:var(--mono); font-size:11px; color:var(--dimmer); letter-spacing:.04em}
+.headlines .h-v{font-size:14.5px; color:var(--paper)}
+.headlines button.link{
+  font:inherit; color:var(--paper); background:none; border:0; padding:0; cursor:pointer;
+  border-bottom:1px solid var(--cyan); text-align:left;
+}
+.headlines button.link:hover{color:var(--cyan)}
+.headlines .h-v span{color:var(--dim)}
+
+.g{display:inline-block; width:15px; height:15px; vertical-align:middle}
+.g svg{display:block; width:100%; height:100%}
+.algo-board .cell{width:44px}
+.verdict{font-family:var(--mono); font-size:11.5px; white-space:nowrap; padding:0 14px 0 6px !important}
+.verdict.split{color:var(--peach)}
+.verdict.agree{color:var(--paper)}
+.verdict.one{color:var(--dim)}
+.verdict.none{color:var(--dimmer)}
+.trend{font-family:var(--mono); font-size:11px; color:var(--dim); white-space:nowrap; text-align:right; padding-left:6px !important}
+.trend svg{vertical-align:middle; margin-right:8px}
+.trend .up{color:var(--mint)} .trend .dn{color:var(--peach)}
+.key{display:flex; flex-wrap:wrap; gap:6px 18px; margin:14px 0 0; font-family:var(--mono); font-size:11px; color:var(--dim)}
+.key span{display:inline-flex; align-items:center; gap:6px}
+.key .note{color:var(--peach)}
+.key .key-break{flex-basis:100%; height:0}
+
+.claims{margin:14px 0 0; display:flex; flex-direction:column; gap:16px}
+.who{display:grid; grid-template-columns:190px 1fr; gap:6px 20px}
+.who-name{font-family:var(--mono); font-size:12px; color:var(--paper)}
+.who-name small{display:flex; align-items:center; gap:6px; margin-top:4px; font-size:11px; color:var(--dim)}
+.quote{
+  margin:0 0 8px; padding:2px 0 2px 12px; border-left:2px solid var(--rule);
+  font-size:14px; line-height:1.55; color:#DCE7F2; max-width:78ch;
+}
+.quote.helps{border-color:var(--mint)} .quote.hurts{border-color:var(--peach)}
+.quote.mild{border-color:var(--cyan)} .quote.mixed{border-color:var(--paper)}
+.quote b.num{color:var(--paper); background:rgba(0,192,232,.16); font-weight:600; padding:0 2px}
+.quote a{font-family:var(--mono); font-size:10.5px; color:var(--dim); margin-left:8px; text-decoration:none; border-bottom:1px solid var(--rule)}
+.quote a:hover{color:var(--cyan)}
+
+.watch-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 40px}
+.watch-grid h3{font-family:var(--mono); font-size:12.5px; font-weight:600; margin:0 0 4px}
+.watch-grid .sec-note{margin-bottom:12px}
+.wl{width:100%; border-collapse:collapse}
+.wl td{padding:9px 0; border-top:1px solid var(--rule-soft); vertical-align:top}
+.wl tr{cursor:pointer}
+.wl tr:hover td{background:var(--ink2)}
+.wl tr[aria-pressed="true"] td{background:var(--ink3)}
+.wl tr:focus-visible{outline:2px solid var(--mint); outline-offset:-2px}
+.wl .wl-l{font-family:var(--mono); font-size:12px; padding-right:12px}
+.wl .wl-l small{display:block; font-size:10.5px; color:var(--dimmer); margin-top:3px; font-weight:400}
+.wl .wl-v{font-family:var(--mono); font-size:11.5px; text-align:right; white-space:nowrap; color:var(--paper)}
+.wl .wl-v em{font-style:normal; color:var(--dimmer)}
+.dots{display:flex; gap:3px; justify-content:flex-end; margin-top:5px}
+.dots i{width:7px; height:7px; background:var(--rule); display:block}
+.dots i.on{background:var(--cyan)}
+
+/* leaderboard */
+.leader{list-style:none; margin:6px 0 0; padding:0; border-top:1px solid var(--rule)}
+.lb{border-bottom:1px solid var(--rule-soft)}
+.lb-row{
+  display:grid; grid-template-columns:54px 1fr 150px; gap:4px 20px; padding:18px 10px 18px 0;
+  cursor:pointer; align-items:start;
+}
+.lb-row:hover{background:var(--ink2)}
+.lb[aria-expanded="true"] .lb-row{background:var(--ink3)}
+.lb-row:focus-visible{outline:2px solid var(--mint); outline-offset:-2px}
+.lb-rank{font-family:var(--mono); font-size:22px; font-weight:600; color:var(--dimmer); text-align:right; line-height:1.15}
+.lb-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 12px; margin-bottom:6px}
+.lb-head h3{margin:0; font-family:var(--sans); font-size:18px; font-weight:600; line-height:1.3; color:var(--paper)}
+.tag{font-family:var(--mono); font-size:11px; font-weight:600; padding:3px 8px; border:1px solid; white-space:nowrap; position:relative; top:-2px}
+.tag.helps{color:var(--ink); background:var(--mint); border-color:var(--mint)}
+.tag.hurts{color:var(--ink); background:var(--peach); border-color:var(--peach)}
+.tag.mild{color:var(--cyan); border-color:var(--cyan)}
+.tag.mixed{color:var(--paper); border-color:var(--dim)}
+.lb-why{font-size:14px; color:var(--dim); margin:0 0 8px}
+.lb-why b{color:var(--paper); font-weight:600}
+.lb-stat{margin:0; padding:1px 0 1px 12px; border-left:2px solid var(--rule); font-size:14px; line-height:1.55; color:#DCE7F2; max-width:78ch}
+.lb-stat.helps{border-color:var(--mint)} .lb-stat.hurts{border-color:var(--peach)}
+.lb-stat.mild{border-color:var(--cyan)} .lb-stat.mixed{border-color:var(--paper)}
+.lb-stat b.num{color:var(--paper); background:rgba(0,192,232,.16); font-weight:600; padding:0 2px}
+.lb-stat cite{display:block; font-style:normal; font-family:var(--mono); font-size:10.5px; color:var(--dimmer); margin-top:4px}
+.lb-side{font-family:var(--mono); font-size:11px; color:var(--dim); text-align:right}
+.lb-side .bar{display:block; height:5px; background:var(--rule); margin:7px 0 6px 0}
+.lb-side .bar i{display:block; height:100%; background:var(--cyan)}
+.lb-side .differ{color:var(--peach)}
+.lb-more{padding:4px 10px 22px 74px; background:var(--ink3)}
+.lb-more[hidden]{display:none}
+
+.chip .g{width:11px; height:11px; margin-right:5px; vertical-align:-1px}
+.chip.change{color:var(--mint)}
+
+@media (max-width:860px){
+  .watch-grid{grid-template-columns:1fr; gap:30px}
+}
+@media (max-width:640px){
+  .tabs{margin-top:-18px}
+  .tab{padding:10px 12px 11px; font-size:12px}
+  .headlines li{grid-template-columns:1fr}
+  .who{grid-template-columns:1fr}
+  .lb-row{grid-template-columns:30px 1fr; padding-right:0}
+  .lb-rank{font-size:16px}
+  .lb-side{grid-column:2; text-align:left}
+  .lb-side .bar{max-width:160px}
+  .lb-head h3{font-size:16px}
+  .lb-more{padding-left:12px; padding-right:12px}
+}
 </style>
 </head>
 <body>
@@ -213,6 +338,13 @@ details.method li{margin-bottom:5px}
     <h1>__TITLE__</h1>
     <div class="stamp" id="stamp"></div>
   </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard views" hidden>
+    <button class="tab" role="tab" id="tabbtn-trends" aria-controls="tab-trends" aria-selected="true">Trending subjects</button>
+    <button class="tab" role="tab" id="tabbtn-algo" aria-controls="tab-algo" aria-selected="false" tabindex="-1">Algorithm watch</button>
+  </nav>
+
+  <div id="tab-trends" role="tabpanel" aria-labelledby="tabbtn-trends">
 
   <div class="controls">
     <div class="ctl">
@@ -350,6 +482,103 @@ details.method li{margin-bottom:5px}
       </ul>
     </div>
   </details>
+  </div>
+
+  <div id="tab-algo" role="tabpanel" aria-labelledby="tabbtn-algo" hidden>
+
+    <div class="controls">
+      <div class="ctl">
+        <label id="a-lbl-window">Period ending <span id="a-latest"></span></label>
+        <div class="seg" id="a-window" role="group" aria-labelledby="a-lbl-window"></div>
+      </div>
+    </div>
+
+    <h2 class="sec">What to do on LinkedIn right now</h2>
+    <p class="sec-note" id="a-lead-note"></p>
+    <ol class="leader" id="a-leader"></ol>
+    <p class="board-note" id="a-lead-foot"></p>
+
+    <h2 class="sec" style="margin-top:56px">Also on the radar</h2>
+    <div class="watch-grid" style="margin-top:18px">
+      <div>
+        <h3>What people are noticing</h3>
+        <p class="sec-note">Things people report seeing, rather than tactics.</p>
+        <table class="wl" id="a-watch"><tbody></tbody></table>
+      </div>
+      <div>
+        <h3>Platform changes spotted</h3>
+        <p class="sec-note">New or changed features, with who spotted them first.</p>
+        <table class="wl" id="a-changes"><tbody></tbody></table>
+      </div>
+    </div>
+    <div class="detail empty" id="a-detail" hidden></div>
+
+
+    <details class="method">
+      <summary>How this tab works, and what it can't tell you</summary>
+      <div class="body">
+        <p>This tab refreshes once a week, on the first build of the week. It reads three kinds of source:
+          the experts' LinkedIn posts, news stories and blog posts from the feeds, and a few standing guides
+          with their own data. Posts and stories that aren't about how LinkedIn distributes content are set
+          aside.</p>
+
+        <h4>How a takeaway is made</h4>
+        <p>Every tactic discussed gets a verdict: it helps, it hurts, it matters less than people claim
+          (labelled Overstated), or it's a trade-off. The verdict with the most backing becomes the takeaway.
+          Where sources disagree, the stronger side wins and the row notes that someone sees it differently.
+          Open a row to read both sides.</p>
+        <p>The label also says what was measured, because it isn't always reach. A tactic shown to get more
+          DM replies is labelled that way.</p>
+        <p>Rows are ranked by backing. An expert or a news story counts for three, a standing guide for one,
+          each post adds one, and a hard number adds two.</p>
+
+        <h4>How sources are counted</h4>
+        <ul>
+          <li>A story about someone else's research counts as that source's finding. Social Media Today
+            reporting a Buffer study is one voice, not two.</li>
+          <li>A dated finding replaces the same source's standing guide on that tactic.</li>
+          <li>Guide findings are hand-picked and written in our words. Each week the build checks they're
+            still on the page, and drops any that have gone.</li>
+          <li>Buffer and Metricool sell scheduling tools and DSMN8 sells employee advocacy software, so
+            their data comes from their own customers.</li>
+        </ul>
+
+        <h4>How a verdict is called</h4>
+        <p>For each sentence that names a tactic, the build looks for language about reach going up
+          (&ldquo;reach 44% further&rdquo;, &ldquo;1.44x&rdquo;) or down (&ldquo;25% fewer&rdquo;,
+          &ldquo;penalty&rdquo;), and for myth-busting (&ldquo;far from catastrophic&rdquo;,
+          &ldquo;not a rule&rdquo;). A post's verdict is the one most of its sentences point to.
+          A source's verdict is the one most of its posts point to. When both directions turn up
+          together, as in &ldquo;each post reaches less, but the week reaches more&rdquo;, it's marked
+          mixed.</p>
+        <p>This is keyword reading, not a model. It's reliable at finding claims and the numbers behind
+          them, and usually right about direction. It can misread sarcasm, a myth being quoted before it's
+          knocked down, or a sentence about something else that happens to share a word. That's why every
+          verdict links to the sentences it came from. Read those before you repeat a claim.</p>
+
+        <h4>Reading the leaderboard</h4>
+        <ul>
+          <li>Two experts backing a point carries more weight than one expert saying it often.</li>
+          <li>Some experts publish their own research and post about it a lot. If one name is behind most
+            of the takeaways, a note under the leaderboard says so.</li>
+          <li>Some topics (hooks, timing, profiles, Company Pages) are about what matters rather than what
+            to do, so they don't make the leaderboard.</li>
+          <li>Trends compare this period with the one before it, and only appear once the history goes
+            back far enough to make that comparison fair.</li>
+        </ul>
+
+        <h4>Sources in this tab</h4>
+        <table class="coverage" id="a-coverage">
+          <thead><tr><th>Source</th><th>Posts held</th><th>About the algorithm</th><th>History starts</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <table class="coverage" id="a-guides" style="margin-top:22px" hidden>
+          <thead><tr><th>Guide</th><th>Findings used</th><th>Page updated</th><th>Last checked</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
 
 </div>
 
@@ -767,6 +996,441 @@ document.getElementById("q").addEventListener("input", function(){
 });
 
 render();
+})();
+</script>
+<script id="algo-payload" type="application/json">__ALGO__</script>
+<script>
+/* ===================== Algorithm watch tab ===================== */
+(function(){
+"use strict";
+var A = null;
+try { A = JSON.parse(document.getElementById("algo-payload").textContent); } catch(e) { A = null; }
+var tabsEl = document.getElementById("tabs");
+if(!A || !A.posts || !A.posts.length) return;   // no second dataset: single-tab dashboard
+tabsEl.hidden = false;
+
+var POSTS = A.posts, EXP = A.experts, FACT = A.factors, CHG = A.changes;
+var FBY = {}; FACT.forEach(function(f){ FBY[f.key] = f; });
+var CBY = {}; CHG.forEach(function(c){ CBY[c.key] = c; });
+var GUIDES = (A.guides || []).filter(function(g){ return g.findings.length; });
+var ISPUB = {}; EXP.forEach(function(e){ ISPUB[e.name] = e.kind === "publication"; });
+var LATEST = A.asof || POSTS.reduce(function(m,p){ return p.date > m ? p.date : m; }, "");
+var EARLIEST = POSTS.reduce(function(m,p){ return (p.date && p.date < m) ? p.date : m; }, LATEST);
+// Trends use LinkedIn posts only. Feeds start on their own dates, so counting
+// them would make everything look new.
+var TREND_FROM = POSTS.reduce(function(m,p){ return (!p.feed && p.date && p.date < m) ? p.date : m; }, LATEST);
+var WINDOWS = [14,30,90,0];
+var st = { win:30, sel:null, kind:null };
+
+/* ---------- helpers ---------- */
+function shift(iso,n){ var d=new Date(iso+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()-n); return d.toISOString().slice(0,10); }
+function pretty(iso){
+  if(!iso) return "";
+  var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], p=iso.split("-");
+  return parseInt(p[2],10)+" "+M[parseInt(p[1],10)-1]+" "+p[0];
+}
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function shortName(n){ return ISPUB[n] ? n : n.split(/\s+/)[0]; }
+function plural(n, w){ return n+" "+(n === 1 ? w : w === "story" ? "stories" : w+"s"); }
+function listOf(a){ return a.length < 2 ? a.join("") : a.slice(0,-1).join(", ")+" and "+a[a.length-1]; }
+function highlight(t){
+  return esc(t).replace(/([\u2212+-]?\d+(?:[.,]\d+)?\s?(?:%|x\b)|\b\d+(?:\.\d+)? times\b)/g, "<b class='num'>$1</b>");
+}
+
+var SVG = {
+  helps:  "<path d='M8 2 L14.5 13.5 H1.5 Z' style='fill:var(--mint)'/>",
+  hurts:  "<path d='M8 14 L14.5 2.5 H1.5 Z' style='fill:var(--peach)'/>",
+  mild:   "<path d='M8 1.8 L14.2 8 L8 14.2 L1.8 8 Z' style='fill:none;stroke:var(--cyan);stroke-width:2'/>",
+  mixed:  "<circle cx='8' cy='8' r='5.8' style='fill:none;stroke:var(--paper);stroke-width:1.6'/><path d='M8 2.2 A5.8 5.8 0 0 1 8 13.8 Z' style='fill:var(--paper)'/>",
+  mention:"<circle cx='8' cy='8' r='2.3' style='fill:var(--dimmer)'/>"
+};
+var LABEL = { helps:"Helps", hurts:"Hurts", mild:"Matters less than claimed", mixed:"Trade-off", mention:"Discussed, no verdict" };
+function glyph(s, title){
+  return "<span class='g'"+(title ? " title='"+esc(title)+"'" : "")+" aria-label='"+esc(title||LABEL[s])+"' role='img'>" +
+    "<svg viewBox='0 0 16 16' aria-hidden='true'>"+SVG[s]+"</svg></span>";
+}
+
+function windowFrom(){ return st.win ? shift(LATEST, st.win-1) : "0000-00-00"; }
+function hasPrev(){ return st.win && shift(windowFrom(), st.win) >= TREND_FROM; }
+
+function expertStance(c){
+  if(!(c.helps||c.hurts||c.mild||c.mixed)) return "mention";
+  if(c.helps && c.hurts && c.helps === c.hurts) return "mixed";
+  var top = Math.max(c.helps||0, c.hurts||0, c.mild||0, c.mixed||0);
+  var order = ["hurts","helps","mild","mixed"];
+  for(var i=0;i<order.length;i++){ if((c[order[i]]||0) === top) return order[i]; }
+  return "mention";
+}
+
+/* ---------- aggregation for the period ---------- */
+function aggregate(){
+  var from = windowFrom(), to = LATEST;
+  var pFrom = st.win ? shift(from, st.win) : null, pTo = st.win ? shift(from, 1) : null;
+  var rows = {}, chg = {}, relevant = 0, total = 0, byAuthor = {};
+  FACT.forEach(function(f){ rows[f.key] = { key:f.key, label:f.label, kind:f.kind, posts:0, now:0, prev:0, exp:{}, first:null }; });
+  CHG.forEach(function(c){ chg[c.key] = { key:c.key, label:c.label, posts:0, prev:0, exp:{}, first:null }; });
+
+  POSTS.forEach(function(p){
+    var cur = p.date >= from && p.date <= to;
+    var prev = pFrom && p.date >= pFrom && p.date <= pTo;
+    if(cur){ total++; if(p.relevant){ relevant++; byAuthor[p.author] = (byAuthor[p.author]||0) + 1; } }
+    if(p.relevant){
+      p.f.forEach(function(x){
+        var r = rows[x[0]]; if(!r) return;
+        if(prev && !p.feed) r.prev++;
+        if(!cur) return;
+        r.posts++; if(!p.feed) r.now++;
+        // A lever counts for whoever made the finding; a sighting for whoever reported it.
+        var who = r.kind === "lever" ? (p.voice || p.author) : p.author;
+        var e = r.exp[who] || (r.exp[who] = { c:{}, n:0, quotes:[], type:(ISPUB[p.author] ? "pub" : "expert"), o:{} });
+        if(!ISPUB[p.author]) e.type = "expert";
+        if(p.voice) e.via = p.author;
+        e.n++; e.c[x[1]] = (e.c[x[1]]||0) + 1;
+        if(x[3]) (e.o[x[1]] = e.o[x[1]] || {})[x[3]] = 1;
+        x[2].forEach(function(t){ e.quotes.push({ t:t, s:x[1], o:x[3], p:p }); });
+        if(!r.first || p.date < r.first.date) r.first = { date:p.date, author:p.author };
+      });
+    }
+    p.ch.forEach(function(k){
+      var c = chg[k]; if(!c) return;
+      if(prev) c.prev++;
+      if(!cur) return;
+      c.posts++;
+      var e = c.exp[p.author] || (c.exp[p.author] = { n:0, posts:[] });
+      e.n++; e.posts.push(p);
+      if(!c.first || p.date < c.first.date) c.first = { date:p.date, author:p.author };
+    });
+  });
+
+  // Standing guides count in every period, but step aside for a dated finding
+  // from the same source on the same tactic.
+  GUIDES.forEach(function(g){
+    g.findings.forEach(function(x){
+      var r = rows[x.factor]; if(!r) return;
+      var e = r.exp[g.name];
+      if(e && e.type !== "guide") return;
+      e = e || (r.exp[g.name] = { c:{}, n:0, quotes:[], type:"guide", o:{}, note:g.note });
+      e.c[x.stance] = (e.c[x.stance]||0) + 1;
+      (e.o[x.stance] = e.o[x.stance] || {})[x.outcome] = 1;
+      e.quotes.push({ t:x.text, s:x.stance, o:x.outcome, g:g });
+    });
+  });
+
+  Object.keys(rows).forEach(function(k){
+    var r = rows[k];
+    r.voices = Object.keys(r.exp);
+    r.stance = {};
+    r.voices.forEach(function(n){ r.stance[n] = expertStance(r.exp[n].c); });
+    r.directional = r.voices.filter(function(n){ return r.stance[n] !== "mention"; });
+  });
+  Object.keys(chg).forEach(function(k){ chg[k].voices = Object.keys(chg[k].exp); });
+  return { rows:rows, chg:chg, relevant:relevant, total:total, byAuthor:byAuthor };
+}
+
+function trendCell(cur, prev){
+  if(!hasPrev()) return "";
+  if(prev === 0 && cur === 0) return "";
+  if(prev === 0 && cur > 0) return "<span class='up'>New</span>";
+  if(cur >= prev*1.5 && cur - prev >= 2) return "<span class='up'>Rising</span>";
+  if(cur <= prev*0.5 && prev - cur >= 2) return "<span class='dn'>Fading</span>";
+  return "Steady";
+}
+/* ---------- render: leaderboard ---------- */
+function outcomes(t){      // what the winning side measured, most common first
+  var c = {};
+  t.names.forEach(function(n){ Object.keys(t.row.exp[n].o[t.s] || {}).forEach(function(o){ c[o] = (c[o]||0) + 1; }); });
+  return Object.keys(c).sort(function(a,b){ return c[b]-c[a] || (a === "reach" ? -1 : b === "reach" ? 1 : a < b ? -1 : 1); });
+}
+function tagText(t){
+  if(t.s === "mild") return "Overstated";
+  if(t.s === "mixed") return "Trade-off";
+  var o = (t.quote && t.quote.o) || outcomes(t)[0];
+  if(o === "value for money") return t.s === "helps" ? "Good value" : "Poor value";
+  return o ? (t.s === "helps" ? "Boosts " : "Hurts ")+o : (t.s === "helps" ? "Recommended" : "Avoid");
+}
+function sayText(t){
+  var one = t.names.length === 1, v = one ? "says" : "say", o = outcomes(t);
+  if(t.s === "mild") return v+" it matters less than people claim";
+  if(t.s === "mixed") return (one ? "sees" : "see")+" it as a trade-off";
+  if(!o.length || o[0] === "value for money") return t.s === "helps" ? (one ? "recommends it" : "recommend it") : (one ? "advises against it" : "advise against it");
+  return v+" it "+(t.s === "helps" ? "boosts " : "hurts ")+listOf(o.slice(0,2));
+}
+function whoText(t){
+  var ex = t.names.filter(function(n){ return t.row.exp[n].type === "expert"; });
+  var other = t.names.filter(function(n){ return t.row.exp[n].type !== "expert"; });
+  var parts = (ex.length > 1 ? [ex.length+" experts"] : ex).concat(other);
+  return "<b>"+esc(listOf(parts))+"</b>";
+}
+function backing(t){
+  var n = { expert:0, pub:0, guide:0 }, posts = 0;
+  t.names.forEach(function(x){ var e = t.row.exp[x]; n[e.type]++; if(e.type === "expert") posts += e.c[t.s]; });
+  return [n.expert && plural(n.expert, "expert")+" ("+plural(posts, "post")+")", n.pub && plural(n.pub, "report"), n.guide && plural(n.guide, "guide")]
+    .filter(Boolean).join("<br>");
+}
+function citeText(q, name, via){
+  return q.g ? name+"\u2019s guide, checked "+pretty(q.g.checked) : name+(via ? ", via "+via : "")+", "+pretty(q.p.date);
+}
+function sayLine(f, s){
+  var t = (f.say || {})[s];
+  if(t) return t;
+  return { helps:f.label+" boosts reach", hurts:"Go easy on "+f.label.toLowerCase(),
+           mild:f.label+" matter less than people think", mixed:f.label+": a trade-off" }[s];
+}
+function hasDir(t){ return /fewer|more|lower|higher|less|further|drop|lose|lost|reach|x\b|%/i.test(t); }
+
+/* Turn one tactic's posts into a single action point, or null. */
+function takeaway(r){
+  var f = FBY[r.key];
+  if(f.kind !== "lever" || !f.stance) return null;
+  var side = {};
+  r.voices.forEach(function(n){
+    var e = r.exp[n];
+    ["helps","hurts","mild","mixed"].forEach(function(s){
+      if(!e.c[s]) return;
+      var x = side[s] || (side[s] = { s:s, posts:0, names:[], quotes:[], fresh:0, guides:0 });
+      x.names.push(n);
+      if(e.type === "guide") x.guides++; else { x.fresh++; x.posts += e.c[s]; }
+      e.quotes.forEach(function(q){ if(q.s === s) x.quotes.push({ t:q.t, o:q.o, p:q.p, g:q.g, n:n, via:e.via }); });
+    });
+  });
+  var best = null, order = ["hurts","helps","mild","mixed"];
+  Object.keys(side).forEach(function(s){
+    var x = side[s];
+    x.num = x.quotes.some(function(q){ return /\d/.test(q.t); });
+    x.val = x.posts + x.fresh + x.guides*0.5 + (x.num ? 0.5 : 0);
+    if(!best || x.val > best.val || (x.val === best.val && order.indexOf(s) < order.indexOf(best.s))) best = x;
+  });
+  if(!best) return null;
+  // Lead with a hard number, from this period's posts before a standing guide.
+  var quote = best.quotes.map(function(q,i){ q.i = i; return q; }).sort(function(a,b){
+    var an = /\d/.test(a.t) && hasDir(a.t) ? 1 : 0, bn = /\d/.test(b.t) && hasDir(b.t) ? 1 : 0;
+    if(bn !== an) return bn - an;
+    if(!a.g !== !b.g) return a.g ? 1 : -1;
+    if(a.g) return a.i - b.i;
+    return a.p.date < b.p.date ? 1 : a.p.date > b.p.date ? -1 : a.i - b.i;
+  })[0];
+  best.names.sort(function(a,b){ var o = ["expert","pub","guide"]; return o.indexOf(r.exp[a].type) - o.indexOf(r.exp[b].type); });
+  return { key:r.key, row:r, s:best.s, text:sayLine(f, best.s), names:best.names, posts:best.posts, quote:quote,
+           differ:r.directional.filter(function(n){ return best.names.indexOf(n) < 0; }), prev:r.prev, now:r.now,
+           score: best.fresh*3 + best.guides + best.posts + (best.num ? 2 : 0) };
+}
+
+function evidenceHtml(r){
+  var names = r.voices.slice().sort(function(a,b){
+    return (r.stance[b] !== "mention") - (r.stance[a] !== "mention") || r.exp[b].n - r.exp[a].n;
+  });
+  return "<div class='claims'>" + names.map(function(n){
+    var e = r.exp[n], s = r.stance[n];
+    var what = e.type === "guide" ? "Standing guide"+(e.note ? ", "+e.note : "")
+      : e.via ? "Reported by "+e.via : plural(e.n, "post");
+    return "<div class='who'><div class='who-name'>"+esc(n) +
+      "<small>"+glyph(s)+esc(LABEL[s])+"</small><small>"+esc(what)+"</small></div><div>" +
+      pickQuotes(e, s).map(function(q){ return quoteHtml(q); }).join("") + "</div></div>";
+  }).join("") + "</div>";
+}
+
+function renderLeader(G){
+  var list = FACT.map(function(f){ return takeaway(G.rows[f.key]); }).filter(Boolean)
+    .sort(function(a,b){ return b.score - a.score || b.names.length - a.names.length || (a.text < b.text ? -1 : 1); });
+  var max = list.length ? list[0].score : 1;
+  document.getElementById("a-lead-note").textContent = list.length
+    ? "Ranked by how many sources back each point and how much evidence sits behind it. "+G.relevant+" of "+G.total+" posts and stories in this period were about the algorithm, and the rest are set aside. Open a row for the evidence."
+    : "";
+  var el = document.getElementById("a-leader");
+  if(!list.length){
+    el.innerHTML = "<li class='empty-state'>No takeaways in this period. Try a longer period.</li>";
+    document.getElementById("a-lead-foot").textContent = "";
+    return;
+  }
+  el.innerHTML = list.map(function(t, i){
+    var open = st.kind === "f" && st.sel === t.key;
+    var why = whoText(t)+" "+esc(sayText(t))+".";
+    var stat = t.quote ? "<blockquote class='lb-stat "+t.s+"'>"+highlight(t.quote.t) +
+      "<cite>"+esc(citeText(t.quote, t.quote.n, t.quote.via))+"</cite></blockquote>" : "";
+    var trend = trendCell(t.now, t.prev);
+    return "<li class='lb' aria-expanded='"+open+"'>" +
+      "<div class='lb-row' role='button' tabindex='0' data-kind='f' data-key='"+t.key+"' aria-controls='lb-more-"+t.key+"'>" +
+        "<span class='lb-rank'>"+(i+1)+"</span>" +
+        "<div><div class='lb-head'><span class='tag "+t.s+"'>"+esc(tagText(t))+"</span><h3>"+esc(t.text)+"</h3></div>" +
+          "<p class='lb-why'>"+why+"</p>"+stat+"</div>" +
+        "<div class='lb-side'>"+backing(t) +
+          "<span class='bar'><i style='width:"+Math.max(6, Math.round(t.score/max*100))+"%'></i></span>" +
+          (t.differ.length ? "<span class='differ'>"+t.differ.length+" see"+(t.differ.length>1?"":"s")+" it differently</span>" : "") +
+          (trend ? "<br>"+trend : "") +
+        "</div></div>" +
+      "<div class='lb-more' id='lb-more-"+t.key+"'"+(open ? "" : " hidden")+">"+(open ? evidenceHtml(G.rows[t.key]) : "")+"</div></li>";
+  }).join("");
+
+  // Say so when one expert is behind most of the list.
+  var alone = {};
+  list.forEach(function(t){ if(t.names.length === 1) alone[t.names[0]] = (alone[t.names[0]]||0) + 1; });
+  var top = Object.keys(alone).sort(function(a,b){ return alone[b]-alone[a]; })[0];
+  document.getElementById("a-lead-foot").textContent = top && alone[top] >= 3 && alone[top] / list.length > 0.35
+    ? alone[top]+" of these "+list.length+" takeaways rest on "+top+" alone. Worth checking against your own data before treating them as settled."
+    : "";
+}
+
+/* ---------- render: watch lists ---------- */
+function dots(voices){
+  return "<span class='dots'>"+EXP.map(function(e){ return "<i class='"+(voices.indexOf(e.name) > -1 ? "on" : "")+"' title='"+esc(e.name)+"'></i>"; }).join("")+"</span>";
+}
+function renderWatch(G){
+  var w = FACT.filter(function(f){ return f.kind === "watch"; }).map(function(f){ return G.rows[f.key]; })
+    .filter(function(r){ return r.posts; }).sort(function(a,b){ return b.voices.length - a.voices.length || b.posts - a.posts; });
+  document.querySelector("#a-watch tbody").innerHTML = w.length ? w.map(function(r){
+    return "<tr tabindex='0' role='button' data-kind='f' data-key='"+r.key+"' aria-pressed='"+(st.kind==="f" && st.sel===r.key)+"'>" +
+      "<td class='wl-l'>"+esc(r.label)+"<small>"+plural(r.posts, "post")+", first raised by "+esc(shortName(r.first.author))+" on "+pretty(r.first.date) +
+        (trendCell(r.now, r.prev) ? ". "+trendCell(r.now, r.prev) : "")+"</small></td>" +
+      "<td class='wl-v'>"+r.voices.length+"<em>/"+EXP.length+"</em>"+dots(r.voices)+"</td></tr>";
+  }).join("") : "<tr><td class='wl-l' style='color:var(--dim)'>Nothing reported in this period.</td></tr>";
+
+  var c = Object.keys(G.chg).map(function(k){ return G.chg[k]; }).filter(function(x){ return x.posts; })
+    .sort(function(a,b){ return b.voices.length - a.voices.length || (a.first.date < b.first.date ? -1 : 1); });
+  document.querySelector("#a-changes tbody").innerHTML = c.length ? c.map(function(x){
+    return "<tr tabindex='0' role='button' data-kind='c' data-key='"+x.key+"' aria-pressed='"+(st.kind==="c" && st.sel===x.key)+"'>" +
+      "<td class='wl-l'>"+esc(x.label)+"<small>first spotted by "+esc(shortName(x.first.author))+" on "+pretty(x.first.date)+"</small></td>" +
+      "<td class='wl-v'>"+x.voices.length+"<em>/"+EXP.length+"</em>"+dots(x.voices)+"</td></tr>";
+  }).join("") : "<tr><td class='wl-l' style='color:var(--dim)'>No changes spotted in this period.</td></tr>";
+}
+
+/* ---------- render: detail ---------- */
+function pickQuotes(e, stance){
+  var seen = {}, out = [];
+  var sorted = e.quotes.map(function(q,i){ q.i = i; return q; }).sort(function(a,b){
+    var an = /\d/.test(a.t) ? 1 : 0, bn = /\d/.test(b.t) ? 1 : 0;
+    if(a.g || b.g) return a.i - b.i;
+    return (b.s === stance) - (a.s === stance) || bn - an ||
+      (a.p.date < b.p.date ? 1 : a.p.date > b.p.date ? -1 : a.i - b.i);
+  });
+  sorted.forEach(function(q){ if(out.length < 2 && !seen[q.t]){ seen[q.t] = 1; out.push(q); } });
+  return out;
+}
+function quoteHtml(q){
+  var url = q.g ? q.g.url : q.p.url;
+  var link = q.g ? "guide checked "+pretty(q.g.checked) : pretty(q.p.date)+", open source";
+  return "<p class='quote "+(q.s && q.s !== "mention" ? q.s : "")+"'>"+highlight(q.t) +
+    (url ? "<a href='"+esc(url)+"' target='_blank' rel='noopener'>"+link+"</a>" : "") + "</p>";
+}
+function renderDetail(G){
+  var el = document.getElementById("a-detail");
+  var radar = st.sel && (st.kind === "c" || (FBY[st.sel] && FBY[st.sel].kind === "watch"));
+  el.hidden = !radar;
+  if(!radar) return;
+  if(st.kind === "c"){
+    var c = G.chg[st.sel];
+    if(!c || !c.posts){ el.className = "detail empty"; el.textContent = "Nobody reported that change in this period."; return; }
+    el.className = "detail";
+    el.innerHTML = "<h3>"+esc(c.label)+"</h3>" +
+      "<div class='facts'><div class='fact'><b>"+c.voices.length+" of "+EXP.length+"</b><span>sources reporting</span></div>" +
+      "<div class='fact'><b>"+c.posts+"</b><span>posts</span></div>" +
+      "<div class='fact'><b>"+pretty(c.first.date)+"</b><span>first spotted, by "+esc(shortName(c.first.author))+"</span></div></div>" +
+      "<div class='claims'>" + c.voices.map(function(n){
+        return "<div class='who'><div class='who-name'>"+esc(n)+"</div><div>" +
+          c.exp[n].posts.slice(0,3).map(function(p){ return quoteHtml({ t:p.ch_lead[c.key], p:p }); }).join("") + "</div></div>";
+      }).join("") + "</div><button class='clear' id='a-clear'>Close</button>";
+  } else {
+    var r = G.rows[st.sel];
+    if(!r || !r.posts){ el.className = "detail empty"; el.textContent = "Nobody raised that in this period."; return; }
+    el.className = "detail";
+    el.innerHTML = "<h3>"+esc(r.label)+"</h3>" +
+      "<div class='facts'><div class='fact'><b>"+r.voices.length+" of "+EXP.length+"</b><span>sources raising it</span></div>" +
+      "<div class='fact'><b>"+r.posts+"</b><span>posts</span></div>" +
+      (hasPrev() ? "<div class='fact'><b>"+r.prev+"</b><span>posts the period before</span></div>" : "") + "</div>" +
+      "<div class='claims'>" + r.voices.map(function(n){
+        var e = r.exp[n];
+        return "<div class='who'><div class='who-name'>"+esc(n)+"<small>"+e.n+" post"+(e.n>1?"s":"")+"</small></div><div>" +
+          pickQuotes(e, "mention").map(quoteHtml).join("") + "</div></div>";
+      }).join("") + "</div><button class='clear' id='a-clear'>Close</button>";
+  }
+  document.getElementById("a-clear").onclick = function(){ select(null, null); };
+}
+
+/* ---------- chrome ---------- */
+function algoStamp(){
+  var ex = EXP.filter(function(e){ return e.kind === "expert"; }).length;
+  return "<span>Refreshed "+pretty(LATEST)+"</span>"+(A.next ? "<span>Next refresh "+pretty(A.next)+"</span>" : "") +
+    "<span>"+plural(ex, "expert")+(EXP.length > ex ? ", "+plural(EXP.length-ex, "publication") : "")+(GUIDES.length ? ", "+plural(GUIDES.length, "guide") : "")+"</span>";
+}
+function renderStatic(){
+  document.getElementById("a-latest").textContent = pretty(LATEST);
+  document.getElementById("a-window").innerHTML = WINDOWS.map(function(w){
+    return "<button data-win='"+w+"' aria-pressed='"+(w===st.win)+"'>"+(w ? w+" days" : "All held")+"</button>";
+  }).join("");
+  var rel = {}; POSTS.forEach(function(p){ if(p.relevant) rel[p.author] = (rel[p.author]||0) + 1; });
+  document.querySelector("#a-coverage tbody").innerHTML = EXP.map(function(e){
+    return "<tr><td>"+esc(e.name)+(e.official ? " (LinkedIn's own)" : e.kind === "publication" ? " (publication)" : "")+"</td><td>"+e.posts+"</td><td>"+(rel[e.name]||0)+"</td><td>"+pretty(e.from)+"</td></tr>";
+  }).join("");
+  var g = document.getElementById("a-guides");
+  g.hidden = !GUIDES.length;
+  g.querySelector("tbody").innerHTML = GUIDES.map(function(x){
+    return "<tr><td><a href='"+esc(x.url)+"' target='_blank' rel='noopener' style='color:inherit'>"+esc(x.name)+"</a></td><td>"+x.findings.length+"</td><td>"+(x.modified ? pretty(x.modified) : "Not stated")+"</td><td>"+pretty(x.checked)+"</td></tr>";
+  }).join("");
+}
+
+function render(){
+  var G = aggregate();
+  renderLeader(G);
+  renderWatch(G);
+  renderDetail(G);
+}
+
+function select(kind, key){
+  if(kind && st.kind === kind && st.sel === key){ kind = null; key = null; }
+  st.kind = kind; st.sel = key;
+  render();
+  if(key){
+    var d = kind === "f" && FBY[key].kind === "lever"
+      ? document.querySelector(".lb-row[data-key='"+key+"']") : document.getElementById("a-detail");
+    if(d && typeof d.scrollIntoView === "function"){ try { d.scrollIntoView({block:"nearest", behavior:"smooth"}); } catch(_){ d.scrollIntoView(); } }
+  }
+}
+
+/* ---------- tabs ---------- */
+var stampEl = document.getElementById("stamp");
+var trendStamp = stampEl.innerHTML;
+function showTab(name){
+  var algo = name === "algo";
+  document.getElementById("tab-trends").hidden = algo;
+  document.getElementById("tab-algo").hidden = !algo;
+  document.getElementById("tabbtn-trends").setAttribute("aria-selected", String(!algo));
+  document.getElementById("tabbtn-algo").setAttribute("aria-selected", String(algo));
+  document.getElementById("tabbtn-trends").tabIndex = algo ? -1 : 0;
+  document.getElementById("tabbtn-algo").tabIndex = algo ? 0 : -1;
+  stampEl.innerHTML = algo ? algoStamp() : trendStamp;
+  try { history.replaceState(null, "", algo ? "#algo" : location.pathname + location.search); } catch(_){}
+}
+tabsEl.addEventListener("click", function(e){
+  var b = e.target.closest("[role=tab]"); if(b) showTab(b.id === "tabbtn-algo" ? "algo" : "trends");
+});
+tabsEl.addEventListener("keydown", function(e){
+  if(e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  var next = document.getElementById("tabbtn-algo").getAttribute("aria-selected") === "true" ? "trends" : "algo";
+  showTab(next); document.getElementById("tabbtn-"+next).focus();
+});
+
+/* ---------- wiring ---------- */
+renderStatic();
+document.getElementById("a-window").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-win]"); if(!b) return;
+  st.win = Number(b.getAttribute("data-win"));
+  Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+  render();
+});
+var tab = document.getElementById("tab-algo");
+tab.addEventListener("click", function(e){
+  if(e.target.closest("a, .claims")) return;          // links and evidence text stay usable
+  var t = e.target.closest("[data-kind][data-key]");
+  if(t && !t.closest("#a-window")) select(t.getAttribute("data-kind"), t.getAttribute("data-key"));
+});
+tab.addEventListener("keydown", function(e){
+  if(e.key !== "Enter" && e.key !== " ") return;
+  var t = e.target.closest("[role=button][data-kind]");
+  if(t){ e.preventDefault(); select(t.getAttribute("data-kind"), t.getAttribute("data-key")); }
+});
+
+render();
+if(location.hash === "#algo") showTab("algo");
+window.addEventListener("hashchange", function(){ showTab(location.hash === "#algo" ? "algo" : "trends"); });
 })();
 </script>
 </body>
