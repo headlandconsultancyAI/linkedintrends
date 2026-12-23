@@ -1,0 +1,71 @@
+{
+ "refreshed": "2026-12-23",
+ "guides": {
+  "Buffer": {
+   "checked": "2026-12-23",
+   "modified": "2026-12-15",
+   "url": "https://buffer.com/resources/linkedin-algorithm/",
+   "note": null,
+   "findings": [
+    {
+     "factor": "documents",
+     "stance": "helps",
+     "outcome": "engagement",
+     "text": "Carousels get nearly 3x the engagement of videos, across more than 1 million posts."
+    },
+    {
+     "factor": "frequency",
+     "stance": "helps",
+     "outcome": "reach",
+     "text": "Two to five posts a week lifts both impressions and engagement, across more than 2 million posts."
+    },
+    {
+     "factor": "replying",
+     "stance": "helps",
+     "outcome": "engagement",
+     "text": "Replying to the comments you get can lift engagement by 30%, across 72,000 posts."
+    }
+   ]
+  },
+  "Metricool": {
+   "checked": "2026-12-23",
+   "modified": "2026-12-01",
+   "url": "https://metricool.com/linkedin-algorithm/",
+   "note": null,
+   "findings": [
+    {
+     "factor": "documents",
+     "stance": "helps",
+     "outcome": "engagement",
+     "text": "Carousels get 17x more interactions than images, in a study of over 600,000 posts."
+    },
+    {
+     "factor": "questions",
+     "stance": "helps",
+     "outcome": "engagement",
+     "text": "Posts that ask a question get 77% more comments, in a study of over 600,000 posts."
+    }
+   ]
+  },
+  "DSMN8": {
+   "checked": "2026-12-23",
+   "modified": "2026-12-22",
+   "url": "https://dsmn8.com/blog/the-social-media-managers-guide-to-the-linkedin-algorithm-in-2026/",
+   "note": "sells employee advocacy software",
+   "findings": [
+    {
+     "factor": "own_words",
+     "stance": "helps",
+     "outcome": "engagement",
+     "text": "Employees' own posts average 62.74 engagements, against 6.94 for ready-made company content they share."
+    },
+    {
+     "factor": "own_words",
+     "stance": "helps",
+     "outcome": "engagement",
+     "text": "Employees who edit the supplied caption get 3.6x the engagement of those who share it word for word."
+    }
+   ]
+  }
+ }
+}
