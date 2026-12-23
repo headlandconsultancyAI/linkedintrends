@@ -39,7 +39,7 @@ jobs:
             --algo-history data/algo-history.json \
             --max-age-days 365 \
             --client "${{ vars.CLIENT_NAME }}" \
-            --title "LinkedIn signal board" \
+            --title "Currently trending on LinkedIn" \
             --out out
 
       - name: Commit the updated history
